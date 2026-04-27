@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.eggs/
+*.egg
+
+# Envs
+.venv/
+venv/
+env/
+.python-version
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data (large, not committed)
+data/raw/
+data/interim/
+data/processed/
+*.parquet
+*.feather
+*.h5
+*.npz
+
+# Artifacts
+results/
+artifacts/
+mlruns/
+wandb/
+lightning_logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Secrets
+.env
+.env.local
+secrets/
+
+# Stan cache
+*.stan.exe
+*.hpp
+
+# JAX
+jax_cache/
+
+#docs
+docs/
+CapstoneResearchProposal.md

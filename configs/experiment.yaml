@@ -1,0 +1,51 @@
+# Experiment config — consumed by `ibd-bayes run/benchmark` and the Snakefile.
+# Kept conservative for a laptop MVP. Scale up `num_samples` / `num_chains` on
+# a workstation when chasing tight credible intervals.
+
+seed: 42
+
+synthetic:
+  n_samples: 400
+  n_taxa: 1500
+  n_signal: 20
+  class_balance: 0.5
+  effect_size: 1.2
+  interaction_pairs: 3
+  total_counts_mean: 1_000_000
+  total_counts_sd: 0.3
+  dirichlet_concentration: 5.0
+  # Multi-site cohort realism: 4 batches with moderate per-batch shifts on
+  # 20% of taxa. Set strength=0 to disable.
+  n_batches: 4
+  batch_effect_strength: 0.6
+  batch_affected_fraction: 0.2
+  # Zero-inflation: tune to hit a realistic ~80% sparsity. Rare taxa get
+  # extra dropout via the rarity weight.
+  zero_inflation_prob: 0.3
+  zero_inflation_rarity_weight: 1.5
+
+diagnostics:
+  strict: false        # set true to fail the run on bad MCMC convergence
+  rhat_threshold: 1.01
+  ess_threshold: 100
+
+cv:
+  n_splits: 5
+
+horseshoe:
+  num_warmup: 1000
+  num_samples: 1000
+  num_chains: 2
+  target_accept: 0.9
+  max_tree_depth: 10
+  tau_scale: 1.0
+  seed: 0
+
+pip:
+  kind: fdr          # one of: fdr | barbieri_berger | calibrated
+  alpha: 0.1
+
+polynomial:
+  degree: 2
+  interactions: true
+  stage2_model: horseshoe
